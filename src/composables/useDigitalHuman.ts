@@ -43,13 +43,13 @@ export function useDigitalHuman() {
   AvatarPlatform.setLogLevel(2)
 
   // 启动时打印env状态
-  console.log('[数字人SDK] env原始值检查:', {
-    VITE_XF_serverUrl: import.meta.env.VITE_XF_serverUrl,
-    VITE_XF_appId: import.meta.env.VITE_XF_appId,
-    VITE_XF_apiKey: import.meta.env.VITE_XF_apiKey,
-    VITE_XF_apiSecret: import.meta.env.VITE_XF_apiSecret,
-    VITE_XF_sceneId: import.meta.env.VITE_XF_sceneId
-  })
+  // console.log('[数字人SDK] env原始值检查:', {
+  //   VITE_XF_serverUrl: import.meta.env.VITE_XF_serverUrl,
+  //   VITE_XF_appId: import.meta.env.VITE_XF_appId,
+  //   VITE_XF_apiKey: import.meta.env.VITE_XF_apiKey,
+  //   VITE_XF_apiSecret: import.meta.env.VITE_XF_apiSecret,
+  //   VITE_XF_sceneId: import.meta.env.VITE_XF_sceneId
+  // })
 
   // ============================================
   // 第1步: 初始化SDK
@@ -66,7 +66,6 @@ export function useDigitalHuman() {
         binaryData: false
       })
       console.log('[数字人SDK] 初始化成功, 版本:', AvatarPlatform.getVersion())
-      console.log('[数字人SDK] SDK初始化成功，版本:', AvatarPlatform.getVersion())
     } catch (e: any) {
       console.error('[数字人SDK] 初始化失败:', e)
       console.error('[数字人SDK] 初始化失败:', e?.message || e)
@@ -137,14 +136,9 @@ export function useDigitalHuman() {
     if (!sdkInstance.value) {
       console.warn('[数字人SDK] 请先初始化SDK'); return
     }
+    
     const info = { ...apiConfig }
-    console.log('[数字人SDK] setApiInfo 完整参数:', {
-      serverUrl: info.serverUrl,
-      appId: info.appId,
-      apiKey: info.apiKey ? `${info.apiKey.substring(0, 8)}...` : 'UNDEFINED',
-      apiSecret: info.apiSecret ? `${info.apiSecret.substring(0, 8)}...` : 'UNDEFINED',
-      sceneId: info.sceneId
-    })
+
     sdkInstance.value.setApiInfo(info)
   }
 

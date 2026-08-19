@@ -12,7 +12,6 @@ import { computed } from 'vue'
 import ChatPanel from '@/components/chat/ChatPanel.vue'
 import { useAiAssistant } from '@/composables/useAiAssistant'
 import { useChatStore } from '@/stores/useChatStore'
-import { ElMessage } from 'element-plus'
 
 const { sendMessage, stopStreaming } = useAiAssistant()
 const chatStore = useChatStore()

@@ -20,10 +20,10 @@ const {
 } = useDigitalHuman()
 
 // 文本驱动输入
-const textInput = ref('')
+const textInput = ref('你好啊，我是xiaoyi')
 
 // 背景图片URL（默认空，使用CSS浅绿色背景）
-const url = new URL("/test.jpg", import.meta.url).href 
+const url = new URL("/test.jpg", import.meta.url).href
 const backgroundUrl = ref(url)
 
 async function handleStart() {
@@ -52,6 +52,7 @@ onMounted(async () => {
   // 等待DOM完全渲染后自动启动数字人
   await nextTick()
   await autoStart()
+  await handleSpeak()
 })
 
 onUnmounted(() => {
@@ -64,10 +65,8 @@ defineExpose({ speak, interrupt, stop })
 <template>
   <div class="dh-player">
     <!-- 数字人渲染容器（支持图片背景切换） -->
-    <div
-      class="dh-player_container"
-      :style="backgroundUrl ? { backgroundImage: `url(${backgroundUrl})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}"
-    >
+    <div class="dh-player_container"
+      :style="backgroundUrl ? { backgroundImage: `url(${backgroundUrl})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}">
       <div ref="containerRef" class="dh-player_canvas" />
       <!-- 未连接时显示的占位 -->
       <div v-if="!store.isConnected && !store.isConnecting" class="dh-player_placeholder">
@@ -88,28 +87,14 @@ defineExpose({ speak, interrupt, stop })
       </div>
 
       <div class="dh-player_actions">
-        <el-button
-          :type="store.isConnected ? 'success' : 'primary'"
-          :loading="store.isConnecting"
-          :disabled="store.isConnected"
-          size="small"
-          @click="handleStart"
-        >
+        <el-button :type="store.isConnected ? 'success' : 'primary'" :loading="store.isConnecting"
+          :disabled="store.isConnected" size="small" @click="handleStart">
           {{ store.isConnected ? '已连接' : '启动数字人' }}
         </el-button>
-        <el-button
-          :disabled="!store.isConnected"
-          size="small"
-          @click="handleStop"
-        >
+        <el-button :disabled="!store.isConnected" size="small" @click="handleStop">
           断开
         </el-button>
-        <el-button
-          :disabled="!store.isConnected"
-          size="small"
-          type="danger"
-          @click="handleDestroy"
-        >
+        <el-button :disabled="!store.isConnected" size="small" type="danger" @click="handleDestroy">
           销毁
         </el-button>
       </div>
@@ -117,29 +102,13 @@ defineExpose({ speak, interrupt, stop })
 
     <!-- 文本驱动区 -->
     <div class="dh-player_driver">
-      <el-input
-        v-model="textInput"
-        type="textarea"
-        :rows="3"
-        placeholder="请输入要让数字人播报的文本..."
-        resize="none"
-        :disabled="!store.isConnected"
-      />
+      <el-input v-model="textInput" type="textarea" :rows="3" placeholder="请输入要让数字人播报的文本..." resize="none"
+        :disabled="!store.isConnected" />
       <div class="dh-player_driver-btns">
-        <el-button
-          type="primary"
-          size="small"
-          :disabled="!textInput.trim() || !store.isConnected"
-          @click="handleSpeak"
-        >
+        <el-button type="primary" size="small" :disabled="!textInput.trim() || !store.isConnected" @click="handleSpeak">
           文本驱动
         </el-button>
-        <el-button
-          type="warning"
-          size="small"
-          :disabled="!store.isConnected"
-          @click="handleInterrupt"
-        >
+        <el-button type="warning" size="small" :disabled="!store.isConnected" @click="handleInterrupt">
           打断播报
         </el-button>
       </div>
@@ -149,29 +118,15 @@ defineExpose({ speak, interrupt, stop })
     <div class="dh-player_settings">
       <div class="dh-player_setting-item">
         <label>数字人形象</label>
-        <el-select
-          v-model="store.selectedCharacter"
-          size="small"
-          class="dh-player_select"
-        >
-          <el-option
-            v-for="opt in store.characterOptions"
-            :key="opt.value"
-            :label="opt.label"
-            :value="opt.value"
-          />
+        <el-select v-model="store.selectedCharacter" size="small" class="dh-player_select">
+          <el-option v-for="opt in store.characterOptions" :key="opt.value" :label="opt.label" :value="opt.value" />
         </el-select>
       </div>
 
       <div class="dh-player_setting-item">
         <label>背景图片URL</label>
-        <el-input
-          v-model="backgroundUrl"
-          size="small"
-          placeholder="输入图片URL，留空则使用默认浅绿色背景"
-          clearable
-          class="dh-player_select"
-        />
+        <el-input v-model="backgroundUrl" size="small" placeholder="输入图片URL，留空则使用默认浅绿色背景" clearable
+          class="dh-player_select" />
       </div>
 
       <div class="dh-player_setting-row">
@@ -234,8 +189,13 @@ defineExpose({ speak, interrupt, stop })
 }
 
 @keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .dh-player_toolbar {

@@ -16,7 +16,6 @@ import ChatPanel from '@/components/chat/ChatPanel.vue'
 import { useAiAssistant } from '@/composables/useAiAssistant'
 import { useChatStore } from '@/stores/useChatStore'
 import { useDigitalHumanStore } from '@/stores/useDigitalHumanStore'
-import { formatSpeechText } from '@/util/markdown-formatter'
 
 const { sendMessage } = useAiAssistant()
 const chatStore = useChatStore()
