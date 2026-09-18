@@ -8,8 +8,7 @@ const route = useRoute()
 
 const tabs = [
   { name: 'assistant', label: 'AI智能助手', icon: ChatDotRound, route: '/assistant' },
-  { name: 'digitalHuman', label: 'AI数字人', icon: UserFilled, route: '/digital-human' },
-  { name: 'agent', label: 'AI智能体', icon: Cpu, route: '/agent' }
+  { name: 'digitalHuman', label: 'AI数字人', icon: UserFilled, route: '/digital-human' }
 ]
 
 const activeTab = computed(() => {
@@ -33,14 +32,11 @@ function onTabClick(tab: typeof tabs[0]) {
         <h1 class="app-layout_logo-title">讯飞数字人</h1>
       </div>
       <nav class="app-layout_nav">
-        <button
-          v-for="tab in tabs"
-          :key="tab.name"
-          class="app-layout_nav-btn"
-          :class="{ 'app-layout_nav-btn--active': activeTab === tab.name }"
-          @click="onTabClick(tab)"
-        >
-          <el-icon><component :is="tab.icon" /></el-icon>
+        <button v-for="tab in tabs" :key="tab.name" class="app-layout_nav-btn"
+          :class="{ 'app-layout_nav-btn--active': activeTab === tab.name }" @click="onTabClick(tab)">
+          <el-icon>
+            <component :is="tab.icon" />
+          </el-icon>
           <span>{{ tab.label }}</span>
         </button>
       </nav>

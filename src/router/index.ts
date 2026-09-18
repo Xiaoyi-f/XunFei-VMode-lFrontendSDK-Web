@@ -20,12 +20,6 @@ const routes = [
     name: 'digitalHuman',
     component: () => import('@/views/DigitalHuman.vue'),
     meta: { title: 'AI数字人' }
-  },
-  {
-    path: '/agent',
-    name: 'agent',
-    component: () => import('@/views/AiAgent.vue'),
-    meta: { title: 'AI智能体' }
   }
 ]
 

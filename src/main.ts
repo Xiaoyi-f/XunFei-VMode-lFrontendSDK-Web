@@ -10,7 +10,7 @@ import router from './router'
 const app = createApp(App)
 
 app.use(createPinia())
-app.use(ElementPlus, { zIndex: 999999999 })
+app.use(ElementPlus, { zIndex: 999 })
 app.use(router)
 
 app.mount('#app')

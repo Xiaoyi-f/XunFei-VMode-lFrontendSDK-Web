@@ -34,22 +34,9 @@ function handleKeyup(event: KeyboardEvent) {
 <template>
   <div class="chat-input">
     <div class="chat-input_row">
-      <el-input
-        v-model="inputText"
-        type="textarea"
-        :rows="2"
-        :placeholder="placeholder"
-        :disabled="disabled"
-        resize="none"
-        class="chat-input_textarea"
-        @keyup="handleKeyup"
-      />
-      <el-button
-        type="primary"
-        :disabled="!inputText.trim() || disabled"
-        class="chat-input_btn"
-        @click="handleSend"
-      >
+      <el-input v-model="inputText" type="textarea" :rows="2" :placeholder="placeholder" :disabled="disabled"
+        resize="none" class="chat-input_textarea" @keyup="handleKeyup" />
+      <el-button type="primary" :disabled="!inputText.trim() || disabled" class="chat-input_btn" @click="handleSend">
         发送
       </el-button>
     </div>
@@ -76,6 +63,6 @@ function handleKeyup(event: KeyboardEvent) {
 
 .chat-input_btn {
   flex-shrink: 0;
-  height: 40px;
+  height: 52px;
 }
 </style>
