@@ -31,9 +31,7 @@ export const useChatStore = defineStore('chat', () => {
       timestamp: Date.now()
     }
   ])
-  const inputMessage = ref('')
   const isStreaming = ref(false)
-  const activeTab = ref('assistant')
 
   // --- 快捷建议 ---
   const quickSuggestions: Suggestion[] = [
@@ -44,40 +42,15 @@ export const useChatStore = defineStore('chat', () => {
     { icon: '🍜', text: '当地美食推荐', message: '请推荐元阳梯田当地的特色美食' }
   ]
 
-  const commonFunctions: Suggestion[] = [
-    { icon: '📊', text: '生成数据报告', message: '请帮我生成一份当前系统的数据报告' },
-    { icon: '📈', text: '数据分析', message: '请分析当前系统的数据趋势和关键指标' },
-    { icon: '⚠️', text: '查看预警', message: '请查看当前系统的预警信息和异常情况' },
-    { icon: '📋', text: '系统状态', message: '请检查当前系统的运行状态' }
-  ]
-
   // --- 方法 ---
-  function addMessage(message: ChatMessage) {
-    chatMessages.value.push(message)
-  }
-
-  function clearMessages() {
-    chatMessages.value = []
-  }
-
   function setStreaming(val: boolean) {
     isStreaming.value = val
   }
 
-  function setActiveTab(tab: string) {
-    activeTab.value = tab
-  }
-
   return {
     chatMessages,
-    inputMessage,
     isStreaming,
-    activeTab,
     quickSuggestions,
-    commonFunctions,
-    addMessage,
-    clearMessages,
-    setStreaming,
-    setActiveTab
+    setStreaming
   }
 })

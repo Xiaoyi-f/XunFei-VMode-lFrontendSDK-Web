@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRouter, useRoute } from 'vue-router'
 import { computed } from 'vue'
-import { ChatDotRound, UserFilled, Cpu } from '@element-plus/icons-vue'
+import { ChatDotRound, UserFilled } from '@element-plus/icons-vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -12,10 +12,7 @@ const tabs = [
 ]
 
 const activeTab = computed(() => {
-  const path = route.path
-  if (path.includes('digital-human')) return 'digitalHuman'
-  if (path.includes('agent')) return 'agent'
-  return 'assistant'
+  return route.path.includes('digital-human') ? 'digitalHuman' : 'assistant'
 })
 
 function onTabClick(tab: typeof tabs[0]) {

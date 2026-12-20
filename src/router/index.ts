@@ -2,7 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 /*
  * 路由配置
- * 三个核心页面: AI智能助手 / AI数字人 / AI智能体
+ * 两个核心页面: AI智能助手 / AI数字人
  */
 const routes = [
   {

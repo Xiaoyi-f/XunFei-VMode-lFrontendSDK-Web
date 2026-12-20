@@ -42,15 +42,6 @@ export function useDigitalHuman() {
   // 设置SDK日志级别
   AvatarPlatform.setLogLevel(2)
 
-  // 启动时打印env状态
-  // console.log('[数字人SDK] env原始值检查:', {
-  //   VITE_XF_serverUrl: import.meta.env.VITE_XF_serverUrl,
-  //   VITE_XF_appId: import.meta.env.VITE_XF_appId,
-  //   VITE_XF_apiKey: import.meta.env.VITE_XF_apiKey,
-  //   VITE_XF_apiSecret: import.meta.env.VITE_XF_apiSecret,
-  //   VITE_XF_sceneId: import.meta.env.VITE_XF_sceneId
-  // })
-
   // ============================================
   // 第1步: 初始化SDK
   // ============================================
@@ -182,7 +173,6 @@ export function useDigitalHuman() {
       await sdkInstance.value.start({
         wrapper: containerRef.value
       })
-      console.log('[数字人SDK] 启动成功')
       console.log('[数字人SDK] 启动成功')
     } catch (e: any) {
       console.error('[数字人SDK] 启动失败:', e)

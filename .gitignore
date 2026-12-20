@@ -4,4 +4,5 @@ dist
 .vscode/*
 !.vscode/extensions.json
 *.local
+*.tsbuildinfo
 
